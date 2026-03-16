@@ -1,0 +1,35 @@
+{
+  "grid": [
+    { "id": "p1", "xs": 6, "class": "main", "table": "devhard" },
+    { "id": "p2", "xs": 6, "class": "main", "table": "devhard", "hide": "data.p1.foldertype != 'node'" },
+    { "id": "p3", "xs": 12, "class": "main", "table": "devhard" }
+  ],
+  "spacing": 4,
+  "p1": [
+    { "prop": "chan", "title": "$Name", "type": "input" },
+    { "prop": "foldertype", "title": "", "type": "text", "hide": "1==1" }
+  ],
+  "p2": [
+    { "prop": "r", "title": "$EnableSub", "type": "cb" },
+    { "prop": "host", "title": "$host", "type": "input", "default": "127.0.0.1" },
+    { "prop": "port", "title": "$port", "type": "input", "default": "1883" },
+    { "prop": "protocol", "title": "$protocol", "type": "droplist", "default": "mqtt", "data": [{"id": "mqtt", "title": "mqtt"}, {"id": "mqtts", "title": "mqtts"}] },
+    { "prop": "useselfsigned", "title": "Use self signed certificate", "type": "cb", "default": 0, "hide": "data.p2.protocol != 'mqtts'" },
+    { "prop": "key", "title": "Private KEY file path", "type": "input", "default": "/", "hide": "data.p2.protocol != 'mqtts' || !data.p2.useselfsigned" },
+    { "prop": "cert", "title": "Public CERT file path", "type": "input", "default": "/", "hide": "data.p2.protocol != 'mqtts' || !data.p2.useselfsigned" },
+    { "prop": "ca", "title": "CA CERT file path", "type": "input", "default": "/", "hide": "data.p2.protocol != 'mqtts' || !data.p2.useselfsigned" },
+    { "prop": "clean", "title": "CleanSession", "type": "cb", "default": 1 },
+    { "prop": "clientId", "title": "ClientId", "type": "input", "default": "mqttclient_multi_1", "hide": "data.p2.clean" },
+    { "prop": "use_password", "title": "$use_password", "type": "cb", "default": 0 },
+    { "prop": "username", "title": "$login", "type": "input", "default": "login", "hide": "!data.p2.use_password" },
+    { "prop": "password", "title": "$password", "type": "password", "default": "password", "hide": "!data.p2.use_password" },
+    { "prop": "willtopic", "title": "Will Topic", "type": "input", "default": "status" },
+    { "prop": "willpayload", "title": "Will Payload", "type": "input", "default": "disconnected" },
+    { "prop": "recoverypayload", "title": "Recovery Payload", "type": "input", "default": "connected" },
+    { "prop": "willqos", "title": "Will Qos", "type": "droplist", "data": [{"id": 0, "title": "0"}, {"id": 1, "title": "1"}, {"id": 2, "title": "2"}], "default": 0 },
+    { "prop": "willretain", "title": "Will Retain", "type": "cb", "default": 0 }
+  ],
+  "p3": [
+    { "prop": "txt", "title": "$Comment", "type": "textarea" }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "grid": [
+    { "id": "pnode", "xs": 12, "class": "main", "table": "devhard_with_parent_node", "hide": "data.pnode.foldertype != 'node'" },
+    { "id": "p2", "xs": 8, "class": "main", "table": "devhard" },
+    { "id": "p3", "xs": 4, "class": "main", "table": "devhard" },
+    { "id": "p4", "xs": 12, "class": "main", "table": "devhard", "hide": "!data.p3.r || data.p3.syschan" },
+    { "id": "p5", "xs": 12, "class": "main", "table": "devhard", "hide": "!data.p3.w || data.p3.syschan" },
+    { "id": "p9", "xs": 12, "class": "main", "table": "onechannelrtTable", "hide": "!data.p3.r" },
+    { "id": "ptest", "xs": 12, "class": "main", "table": "devhard", "hide": "!data.p3.w || data.p3.syschan" }
+  ],
+  "spacing": 4,
+  "pnode": [
+    { "prop": "foldertype", "title": "foldertype", "type": "text", "hide": "1==1" },
+    { "prop": "parentname", "title": "$parentname", "type": "text" }
+  ],
+  "p2": [
+    { "prop": "chan", "title": "$Channel", "type": "input" },
+    { "prop": "title", "title": "$Name", "type": "input" },
+    { "prop": "devpropname", "title": "$devpropname", "type": "input" }
+  ],
+  "p3": [
+    { "prop": "r", "title": "$Read", "type": "cb", "hide": "data.p3.syschan"  },
+    { "prop": "w", "title": "$Write", "type": "cb", "hide": "data.p3.syschan" },
+    { "prop": "syschan", "title": "System Channel", "type": "cb", "default": 0, "hide": "1==1" }
+  ],
+  "p4": [
+    { "prop": "topic", "title": "$subtopic", "type": "input", "hide": "data.p3.syschan" },
+    { "prop": "calc", "title": "$Devhard_Calc", "type": "input" }
+  ],
+  "p5": [
+    { "prop": "pubtopic", "title": "$pubtopic", "type": "input" },
+    { "prop": "pubmessage", "title": "$pubmessage", "type": "input" },
+    {
+      "prop": "qos",
+      "title": "QoS",
+      "type": "droplist",
+      "data": [
+        {
+          "id": "0",
+          "title": "0"
+        },
+        {
+          "id": "1",
+          "title": "1"
+        },
+        {
+          "id": "2",
+          "title": "2"
+        }
+      ],
+      "default": 0
+    },
+    { "prop": "retain", "title": "Retain", "type": "cb", "default": 0 }
+  ],
+  "ptest": [
+    { "prop": "header_testwrite", "title": "$header_testwrite", "type": "header" },
+    { "prop": "testValue", "title": "$testValue", "type": "input" },
+    { "prop": "writeButton", "title": "$doWrite", "type": "button", "command": "writetochannel", "param": "write" }
+  ],
+  "p9": [
+    { "prop": "realtime_chan_str", "title": "$realtime_chan_str", "type": "text" },
+    { "prop": "realtime_dev_str", "title": "$realtime_dev_str", "type": "text" }
+  ]
+}

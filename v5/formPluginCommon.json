@@ -1,0 +1,35 @@
+{
+  "grid": [
+    { "id": "p1", "xs": 6, "class": "main", "table": "units" },
+    { "id": "p2", "xs": 6, "class": "main", "table": "units" },
+    { "id": "p9", "xs": 12, "class": "main", "table": "unitsTreeTable", "height": "fill" }
+  ],
+  "spacing": 10,
+  "p1": [
+    { "prop": "extract_ts", "title": "$extract_ts", "type": "cb", "default": 0 },
+    { "prop": "ts_field", "title": "$ts_field", "type": "input", "default": "ts", "hide": "!data.p1.extract_ts" },
+    { "prop": "arrayAsData", "title": "$array_as_data", "type": "cb", "default": 0 }
+  ],
+  "p2": [
+    { "prop": "restarttime", "title": "$Unit_Restarttime", "type": "input", "default": 5 },
+    { "prop": "loglevel", "title": "$LogLevel", "type": "droplist", "data": "loglevelList" },
+    { "prop": "logsize", "title": "$LogSizeKB", "type": "number", "default": 500 },
+    { "prop": "logrotate", "title": "$LogRotate", "type": "number", "default": 3 },
+    { "prop": "txt", "title": "$Comment", "type": "input" }
+  ],
+  "p9": [
+    {
+      "title": "",
+      "type": "table",
+      "prop": "unitsTreeTable",
+      "columns": [
+        { "prop": "name", "title": "$name", "type": "text", "width": 150 },
+        { "prop": "state", "title": "$state", "type": "text", "width": 150 },
+        { "prop": "laststart", "title": "$laststart", "type": "text", "width": 150 },
+        { "prop": "laststop", "title": "$laststop", "type": "text", "width": 150 },
+        { "prop": "uptime", "title": "$uptime", "type": "text", "width": 150 },
+        { "prop": "error", "title": "$error", "type": "text", "width": 250 }
+      ]
+    }
+  ]
+}

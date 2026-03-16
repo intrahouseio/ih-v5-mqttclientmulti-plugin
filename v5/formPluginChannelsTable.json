@@ -1,0 +1,31 @@
+{
+  "grid": [
+    { "id": "p1", "xs": 12, "class": "main", "table": "unitchannelsTable", "height": "fill" }
+  ],
+  "spacing": 10,
+  "breadcrumbs": { "tree": "plugins" },
+  "p1": [
+    {
+      "title": "Channels",
+      "type": "table",
+      "prop": "unitchannelsTable",
+      "popupenable": false,
+      "columns": [
+        { "prop": "chan", "title": "$Channel", "type": "link", "command": "forward", "width": 250 },
+        { "prop": "r", "title": "$Read", "type": "cb", "width": 64 },
+        { "prop": "topic", "title": "$subtopic", "type": "input", "width": 200, "hide": "!data.r" },
+        { "prop": "w", "title": "$Write", "type": "cb", "width": 64 },
+        { "prop": "pubtopic", "title": "$pubtopic", "type": "input", "width": 200, "hide": "!data.w" },
+        { "prop": "qos", "title": "QoS", "type": "text", "width": 64, "hide": "!data.w" },
+        { "prop": "retain", "title": "Retain", "type": "text", "width": 64, "hide": "!data.w" },
+        { "prop": "did", "title": "$Device", "type": "link", "command": "forward", "width": 250 },
+        { "prop": "prop", "title": "$DeviceProperty", "type": "text", "width": 100 },
+        { "prop": "realtime_chan_val", "title": "$realtime_chan_val", "type": "text", "width": 64 },
+        { "prop": "realtime_chan_ts", "title": "$realtime_chan_ts", "type": "text", "width": 150 },
+        { "prop": "realtime_dev_val", "title": "$realtime_dev_val", "type": "text", "width": 64 },
+        { "prop": "realtime_dev_ts", "title": "$realtime_dev_ts", "type": "text", "width": 150 },
+        { "prop": "realtime_dev_err", "title": "$realtime_dev_err", "type": "text", "width": 150 }
+      ]
+    }
+  ]
+}

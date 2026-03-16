@@ -1,0 +1,11 @@
+{
+  "name": "mqttclientmulti",
+  "version": "5.0.1",
+  "description": "Mqtt client multi",
+  "main": "mqtt.js",
+  "dependencies": {
+    "mqtt": "^4.3.8"
+  },
+  "author": "INTRA",
+  "license": "MIT"
+}

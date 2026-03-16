@@ -1,0 +1,63 @@
+{
+  "module": "index.js",
+  "description": "MQTT client Multi",
+  "single": 0,
+  "extratab": 0,
+  "innerId": 1,
+  "passwordProp": "password",
+  "share_node_folder_fields": [
+    "r", "host", "port", "protocol", "use_password", "username", "password",
+    "useselfsigned", "key", "cert", "ca", "clean", "clientId",
+    "willtopic", "willpayload", "recoverypayload", "willqos", "willretain"
+  ],
+  "default_channel": {
+    "chan": "ch_1",
+    "topic": "/devices/dev1"
+  },
+  "channel_popup": {
+    "add": [
+      { "id": "folder", "title": "$NewFolder" },
+      { "id": "channel", "title": "$NewChannel" }
+    ],
+    "copypaste": true,
+    "delete": true
+  },
+  "channel_folder_popup": {
+    "add": [
+      { "id": "channel_folder", "title": "$NewFolder" },
+      { "id": "channel_node_folder", "title": "$NewNode" },
+      { "id": "channel", "title": "$NewChannel" }
+    ],
+    "browse": { "variant": "subtree" },
+    "copypaste": true,
+    "delete": true
+  },
+  "default_channel_node_folder": {
+    "foldertype": "node",
+    "chan": "$NewNode",
+    "host": "127.0.0.1",
+    "port": "1883",
+    "protocol": "mqtt",
+    "use_password": 0,
+    "clean": 1,
+    "clientId": "mqttclient_multi_1",
+    "willtopic": "status",
+    "willpayload": "disconnected",
+    "recoverypayload": "connected",
+    "willqos": 0,
+    "willretain": 0,
+    "channels": [  
+      {
+        "chan": "sys_conn",
+        "r": 1,
+        "title": "Connection Status",
+        "syschan": 1
+      }
+    ]
+  },
+   "default_channel_sys": {
+    "r": 1,
+    "title": "Connection Status",
+    "syschan": 1
+  }
+}

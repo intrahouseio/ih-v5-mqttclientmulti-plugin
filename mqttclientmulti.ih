@@ -1,0 +1,6 @@
+{
+  "id": "mqttclientmulti",
+  "description": "MQTT client Multi - множественные подключения к брокерам через узлы",
+  "version": "5.0.13",
+  "cross": true
+}
